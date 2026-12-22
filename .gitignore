@@ -1,0 +1,46 @@
+# Byte-compiled / cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+ENV/
+
+# Empacotamento / Executáveis (PyInstaller, cx_Freeze, etc.)
+build/
+dist/
+*.spec
+*.egg-info/
+
+# PyQt / Qt Designer
+# (descomente se gerar os .py a partir dos .ui e não quiser versionar os gerados)
+# ui_*.py
+# *_rc.py
+*.ui~
+
+# Testes e cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Variáveis de ambiente e segredos
+.env
+.env.local
+
+# Bancos de dados locais (se usar SQLite para testes/dev)
+*.db
+*.sqlite3
+
+# IDEs / Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
