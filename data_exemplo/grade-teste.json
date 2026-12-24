@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "tipo": "grade",
+    "ano": 2027,
+    "versao_schema": "1.0",
+    "modalidades": {
+      "C": "Comum",
+      "B": "Bacharelado",
+      "L": "Licenciatura"
+    },
+    "dias_semana": [
+      "segunda-feira",
+      "terça-feira",
+      "quarta-feira",
+      "quinta-feira",
+      "sexta-feira",
+      "sábado"
+    ]
+  },
+  "disciplinas": [
+    {
+      "id": "calculo_i_teste_2027_1",
+      "codigo": "MAT101",
+      "turma": "A",
+      "nome": "Cálculo I (Teste)",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [],
+      "status": "pendente",
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 8,
+          "fim": 10
+        },
+        {
+          "dia": "quarta-feira",
+          "inicio": 8,
+          "fim": 10
+        }
+      ]
+    },
+    {
+      "id": "algebra_linear_teste_2027_1",
+      "codigo": "MAT102",
+      "turma": "A",
+      "nome": "Álgebra Linear (Teste)",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [],
+      "status": "pendente",
+      "horarios": [
+        {
+          "dia": "terça-feira",
+          "inicio": 10,
+          "fim": 12
+        },
+        {
+          "dia": "quinta-feira",
+          "inicio": 10,
+          "fim": 12
+        }
+      ]
+    },
+    {
+      "id": "analise_real_teste_2027_2",
+      "codigo": "MAT201",
+      "turma": "A",
+      "nome": "Análise Real (Teste)",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 3,
+      "semestre": 2,
+      "modalidade": "B",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [],
+      "status": "pendente",
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 14,
+          "fim": 16
+        },
+        {
+          "dia": "quarta-feira",
+          "inicio": 14,
+          "fim": 16
+        }
+      ]
+    },
+    {
+      "id": "pratica_ensino_teste_2027_2",
+      "codigo": "MAT301",
+      "turma": "A",
+      "nome": "Prática de Ensino (Teste)",
+      "curso": "Matemática",
+      "departamento": "Educação",
+      "ano": 4,
+      "semestre": 2,
+      "modalidade": "L",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [],
+      "status": "pendente",
+      "horarios": [
+        {
+          "dia": "sexta-feira",
+          "inicio": 8,
+          "fim": 12
+        }
+      ]
+    }
+  ]
+}
