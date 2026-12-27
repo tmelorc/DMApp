@@ -19,11 +19,207 @@
   },
   "disciplinas": [
     {
-      "id": "calculo_i_teste_2027_1",
-      "codigo": "MAT101",
-      "turma": "A",
-      "nome": "Cálculo I (Teste)",
-      "curso": "Física",
+      "id": "introducao_as_tecnologias_digitais_na_educacao_ciencias_biologicas_integral_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Introdução às Tecnologias Digitais na Educação",
+      "curso": "Ciências Biológicas (integral)",
+      "departamento": "Matemática",
+      "ano": 4,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 30,
+      "creditos": 2.0,
+      "atribuicoes": [
+        {
+          "docente_id": "ronaldo",
+          "creditos": 2.0,
+          "carga_horaria": 30
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "sexta-feira",
+          "inicio": 10,
+          "fim": 12
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "matematica_aplicada_ciencias_biologicas_integral_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Matemática Aplicada",
+      "curso": "Ciências Biológicas (integral)",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "lucas_mazzi",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 14,
+          "fim": 17
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "matematica_aplicada_ciencias_biologicas_noturno_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Matemática Aplicada",
+      "curso": "Ciências Biológicas (noturno)",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 45,
+      "creditos": 3.0,
+      "atribuicoes": [
+        {
+          "docente_id": "roger_miarka",
+          "creditos": 3.0,
+          "carga_horaria": 45
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "quarta-feira",
+          "inicio": 19,
+          "fim": 22
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "introducao_as_tecnologias_digitais_na_educacao_ciencias_biologicas_noturno_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Introdução às Tecnologias Digitais na Educação",
+      "curso": "Ciências Biológicas (noturno)",
+      "departamento": "Matemática",
+      "ano": 5,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 30,
+      "creditos": 2.0,
+      "atribuicoes": [
+        {
+          "docente_id": "ronaldo",
+          "creditos": 2.0,
+          "carga_horaria": 30
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "sábado",
+          "inicio": 10,
+          "fim": 12
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_diferencial_e_integral_i_ciencias_da_computacao_integral_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo Diferencial e Integral I",
+      "curso": "Ciências da Computação (integral)",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "thais_monis",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 14,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_diferencial_e_integral_iii_ciencias_da_computacao_integral_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo Diferencial e Integral III",
+      "curso": "Ciências da Computação (integral)",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "rawlilson_o_araujo",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 8,
+          "fim": 12
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "geometria_analitica_e_vetores_ciencias_da_computacao_integral_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Geometria Analítica e Vetores",
+      "curso": "Ciências da Computação (integral)",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "brena",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "quinta-feira",
+          "inicio": 14,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "logica_matematica_ciencias_da_computacao_integral_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Lógica Matemática",
+      "curso": "Ciências da Computação (integral)",
       "departamento": "Matemática",
       "ano": 1,
       "semestre": 1,
@@ -31,7 +227,875 @@
       "carga_horaria": 60,
       "creditos": 4.0,
       "atribuicoes": [],
-      "status": "pendente",
+      "horarios": [
+        {
+          "dia": "sexta-feira",
+          "inicio": 14,
+          "fim": 18
+        }
+      ],
+      "status": "pendente"
+    },
+    {
+      "id": "algebra_linear_ciencias_da_computacao_integral_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Álgebra Linear",
+      "curso": "Ciências da Computação (integral)",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "roger_miarka",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "terça-feira",
+          "inicio": 14,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_diferencial_e_integral_ii_ciencias_da_computacao_integral_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo Diferencial e Integral II",
+      "curso": "Ciências da Computação (integral)",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "rawlilson_o_araujo",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "sexta-feira",
+          "inicio": 14,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "comunicacao_tecnica_e_cientifica_ciencias_da_computacao_integral_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Comunicação Técnica e Científica",
+      "curso": "Ciências da Computação (integral)",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 30,
+      "creditos": 2.0,
+      "atribuicoes": [
+        {
+          "docente_id": "andreia_conrado",
+          "creditos": 2.0,
+          "carga_horaria": 30
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 14,
+          "fim": 16
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_diferencial_e_integral_i_ciencias_da_computacao_noturno_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo Diferencial e Integral I",
+      "curso": "Ciências da Computação (noturno)",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "marcelo_saia",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 19,
+          "fim": 23
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_diferencial_e_integral_iii_ciencias_da_computacao_noturno_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo Diferencial e Integral III",
+      "curso": "Ciências da Computação (noturno)",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "jamil_v_pereira",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "quarta-feira",
+          "inicio": 19,
+          "fim": 23
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "geometria_analitica_e_vetores_ciencias_da_computacao_noturno_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Geometria Analítica e Vetores",
+      "curso": "Ciências da Computação (noturno)",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "brena",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "sábado",
+          "inicio": 8,
+          "fim": 12
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "logica_matematica_ciencias_da_computacao_noturno_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Lógica Matemática",
+      "curso": "Ciências da Computação (noturno)",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [],
+      "horarios": [
+        {
+          "dia": "sexta-feira",
+          "inicio": 19,
+          "fim": 23
+        }
+      ],
+      "status": "pendente"
+    },
+    {
+      "id": "algebra_linear_ciencias_da_computacao_noturno_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Álgebra Linear",
+      "curso": "Ciências da Computação (noturno)",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "roger_miarka",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "quinta-feira",
+          "inicio": 19,
+          "fim": 23
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_diferencial_e_integral_ii_ciencias_da_computacao_noturno_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo Diferencial e Integral II",
+      "curso": "Ciências da Computação (noturno)",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "ronaldo",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "quarta-feira",
+          "inicio": 19,
+          "fim": 23
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "comunicacao_tecnica_e_cientifica_ciencias_da_computacao_noturno_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Comunicação Técnica e Científica",
+      "curso": "Ciências da Computação (noturno)",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 30,
+      "creditos": 2.0,
+      "atribuicoes": [
+        {
+          "docente_id": "andreia_conrado",
+          "creditos": 2.0,
+          "carga_horaria": 30
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 19,
+          "fim": 21
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_i_para_ecologos_ecologia_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo I para Ecólogos",
+      "curso": "Ecologia",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "andreia_conrado",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "terça-feira",
+          "inicio": 8,
+          "fim": 12
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_ii_para_ecologos_ecologia_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo II para Ecólogos",
+      "curso": "Ecologia",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "sd_cardell",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "terça-feira",
+          "inicio": 14,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_diferencial_e_integral_i_engenharia_ambiental_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo Diferencial e Integral I",
+      "curso": "Engenharia Ambiental",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "thais_monis",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "sexta-feira",
+          "inicio": 8,
+          "fim": 12
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_diferencial_e_integral_iii_engenharia_ambiental_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo Diferencial e Integral III",
+      "curso": "Engenharia Ambiental",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "carina_alves",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "quarta-feira",
+          "inicio": 8,
+          "fim": 12
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_diferencial_e_integral_ii_engenharia_ambiental_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo Diferencial e Integral II",
+      "curso": "Engenharia Ambiental",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "renata_zotin",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "quarta-feira",
+          "inicio": 14,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_diferencial_e_integral_iv_engenharia_ambiental_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo Diferencial e Integral IV",
+      "curso": "Engenharia Ambiental",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "marco_contessoto",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "terça-feira",
+          "inicio": 14,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "geometria_analitica_e_algebra_linear_engenharia_ambiental_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Geometria Analítica e Álgebra Linear",
+      "curso": "Engenharia Ambiental",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "guilherme_hg_silva",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "terça-feira",
+          "inicio": 8,
+          "fim": 12
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "algebra_linear_fisica_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Álgebra Linear",
+      "curso": "Física",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "heloisa_silva1",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "quinta-feira",
+          "inicio": 14,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_i_fisica_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo I",
+      "curso": "Física",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "sd_cardell",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 14,
+          "fim": 16
+        },
+        {
+          "dia": "terça-feira",
+          "inicio": 16,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_iii_fisica_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo III",
+      "curso": "Física",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 90,
+      "creditos": 6.0,
+      "atribuicoes": [
+        {
+          "docente_id": "ronaldo",
+          "creditos": 6.0,
+          "carga_horaria": 90
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 8,
+          "fim": 12
+        },
+        {
+          "dia": "terça-feira",
+          "inicio": 14,
+          "fim": 16
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "vetores_e_geometria_analitica_fisica_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Vetores e Geometria Analítica",
+      "curso": "Física",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "ronaldo",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "sexta-feira",
+          "inicio": 14,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_ii_fisica_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo II",
+      "curso": "Física",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 90,
+      "creditos": 6.0,
+      "atribuicoes": [
+        {
+          "docente_id": "",
+          "creditos": 6.0,
+          "carga_horaria": 90
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 14,
+          "fim": 18
+        },
+        {
+          "dia": "terça-feira",
+          "inicio": 16,
+          "fim": 18
+        }
+      ],
+      "status": "pendente"
+    },
+    {
+      "id": "calculo_iv_fisica_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo IV",
+      "curso": "Física",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 90,
+      "creditos": 6.0,
+      "atribuicoes": [
+        {
+          "docente_id": "rawlilson_o_araujo",
+          "creditos": 6.0,
+          "carga_horaria": 90
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 8,
+          "fim": 12
+        },
+        {
+          "dia": "terça-feira",
+          "inicio": 14,
+          "fim": 16
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_diferencial_e_integral_i_geologia_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo Diferencial e Integral I",
+      "curso": "Geologia",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "jamil_v_pereira",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "quinta-feira",
+          "inicio": 14,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "geometria_analitica_e_algebra_linear_geologia_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Geometria Analítica e Álgebra Linear",
+      "curso": "Geologia",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "guilherme_hg_silva",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 14,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "calculo_diferencial_e_integral_ii_geologia_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Cálculo Diferencial e Integral II",
+      "curso": "Geologia",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "sd_cardell",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "quinta-feira",
+          "inicio": 14,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "funcoes_de_variavel_complexa_i_matematica_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Funções de Variável Complexa I",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 4,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "marcelo_saia",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 16,
+          "fim": 18
+        },
+        {
+          "dia": "terça-feira",
+          "inicio": 10,
+          "fim": 12
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "geometria_analitica_plana_matematica_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Geometria Analítica Plana",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "guilherme_hg_silva",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 10,
+          "fim": 12
+        },
+        {
+          "dia": "terça-feira",
+          "inicio": 8,
+          "fim": 10
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "geometria_euclidiana_espacial_matematica_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Geometria Euclidiana Espacial",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "rubia_amaral",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 14,
+          "fim": 16
+        },
+        {
+          "dia": "quinta-feira",
+          "inicio": 14,
+          "fim": 16
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "modelagem_matematica_para_a_educacao_basica_opt_matematica_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Modelagem Matemática para a Educação Básica (Opt)",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 4,
+      "semestre": 1,
+      "modalidade": "L",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "paula_malheiros",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
       "horarios": [
         {
           "dia": "segunda-feira",
@@ -40,25 +1104,130 @@
         },
         {
           "dia": "quarta-feira",
-          "inicio": 8,
-          "fim": 10
+          "inicio": 10,
+          "fim": 12
         }
-      ]
+      ],
+      "status": "atribuida"
     },
     {
-      "id": "algebra_linear_teste_2027_1",
-      "codigo": "MAT102",
-      "turma": "A",
-      "nome": "Álgebra Linear (Teste)",
+      "id": "desenho_geometrico_e_geometria_descritiva_matematica_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Desenho Geométrico e Geometria Descritiva",
       "curso": "Matemática",
       "departamento": "Matemática",
       "ano": 2,
-      "semestre": 1,
+      "semestre": 2,
       "modalidade": "C",
       "carga_horaria": 60,
       "creditos": 4.0,
-      "atribuicoes": [],
-      "status": "pendente",
+      "atribuicoes": [
+        {
+          "docente_id": "rubia_amaral",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "quarta-feira",
+          "inicio": 10,
+          "fim": 12
+        },
+        {
+          "dia": "quinta-feira",
+          "inicio": 14,
+          "fim": 16
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "funcoes_de_variavel_complexa_ii_matematica_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Funções de Variável Complexa II",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 4,
+      "semestre": 2,
+      "modalidade": "B",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "mc_gadotti",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 14,
+          "fim": 16
+        },
+        {
+          "dia": "quarta-feira",
+          "inicio": 14,
+          "fim": 16
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "geometria_analitica_espacial_matematica_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Geometria Analítica Espacial",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "guilherme_hg_silva",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 10,
+          "fim": 12
+        },
+        {
+          "dia": "quinta-feira",
+          "inicio": 8,
+          "fim": 10
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "geometria_euclidiana_plana_matematica_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Geometria Euclidiana Plana",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "rubia_amaral",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
       "horarios": [
         {
           "dia": "terça-feira",
@@ -67,25 +1236,31 @@
         },
         {
           "dia": "quinta-feira",
-          "inicio": 10,
-          "fim": 12
+          "inicio": 14,
+          "fim": 16
         }
-      ]
+      ],
+      "status": "atribuida"
     },
     {
-      "id": "analise_real_teste_2027_2",
-      "codigo": "MAT201",
-      "turma": "A",
-      "nome": "Análise Real (Teste)",
+      "id": "historia_da_matematica_matematica_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "História da Matemática",
       "curso": "Matemática",
       "departamento": "Matemática",
-      "ano": 3,
+      "ano": 4,
       "semestre": 2,
-      "modalidade": "B",
+      "modalidade": "L",
       "carga_horaria": 60,
       "creditos": 4.0,
-      "atribuicoes": [],
-      "status": "pendente",
+      "atribuicoes": [
+        {
+          "docente_id": "zaqueu_oliveira",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
       "horarios": [
         {
           "dia": "segunda-feira",
@@ -93,11 +1268,408 @@
           "fim": 16
         },
         {
+          "dia": "sexta-feira",
+          "inicio": 8,
+          "fim": 10
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "matematica_da_educacao_basica_matematica_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Matemática da Educação Básica",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 3,
+      "semestre": 2,
+      "modalidade": "L",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "paula_malheiros",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "terça-feira",
+          "inicio": 10,
+          "fim": 12
+        },
+        {
+          "dia": "sexta-feira",
+          "inicio": 16,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "matematica_elementar_do_ponto_de_vista_avancado_matematica_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Matemática Elementar do Ponto de Vista Avançado",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 4,
+      "semestre": 2,
+      "modalidade": "L",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "andreia_conrado",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 16,
+          "fim": 18
+        },
+        {
           "dia": "quarta-feira",
           "inicio": 14,
           "fim": 16
         }
-      ]
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "educacao_inclusiva_opt_matematica_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Educação Inclusiva (Opt)",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 4,
+      "semestre": 2,
+      "modalidade": "L",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "heloisa_silva1",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 10,
+          "fim": 12
+        },
+        {
+          "dia": "quarta-feira",
+          "inicio": 10,
+          "fim": 12
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "tecnologia_no_ensino_de_matematica_matematica_2026_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Tecnologia no Ensino de Matemática",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 4,
+      "semestre": 2,
+      "modalidade": "L",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "lucas_mazzi",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 8,
+          "fim": 10
+        },
+        {
+          "dia": "quarta-feira",
+          "inicio": 16,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "conteudo_metodologia_do_ensino_de_matematica_pedagogia_2026_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Conteúdo, Metodologia do Ensino de Matemática",
+      "curso": "Pedagogia",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 75,
+      "creditos": 5.0,
+      "atribuicoes": [
+        {
+          "docente_id": "zaqueu_oliveira",
+          "creditos": 5.0,
+          "carga_horaria": 75
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 19,
+          "fim": 23
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "espacos_topologicos_2027_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Espaços Topológicos",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 3,
+      "semestre": 2,
+      "modalidade": "B",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "thais_monis",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "quarta-feira",
+          "inicio": 10,
+          "fim": 12
+        },
+        {
+          "dia": "sexta-feira",
+          "inicio": 8,
+          "fim": 10
+        }
+      ],
+      "status": ""
+    },
+    {
+      "id": "estruturas_algebricas_i_2027_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Estruturas Algébricas I",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "thiago_melo",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 16,
+          "fim": 18
+        },
+        {
+          "dia": "quarta-feira",
+          "inicio": 16,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "estruturas_algebricas_ii_2027_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Estruturas Algébricas II",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 2,
+      "semestre": 2,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "thiago_melo",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 16,
+          "fim": 18
+        },
+        {
+          "dia": "quarta-feira",
+          "inicio": 16,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "geometria_diferencial_2027_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Geometria Diferencial",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 3,
+      "semestre": 2,
+      "modalidade": "B",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "thiago_melo",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "terça-feira",
+          "inicio": 10,
+          "fim": 12
+        },
+        {
+          "dia": "sexta-feira",
+          "inicio": 10,
+          "fim": 12
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "analise_i_2027_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Análise Matemática I",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 3,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 90,
+      "creditos": 6.0,
+      "atribuicoes": [
+        {
+          "docente_id": "s_afonso",
+          "creditos": 6.0,
+          "carga_horaria": 90
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "segunda-feira",
+          "inicio": 8,
+          "fim": 10
+        },
+        {
+          "dia": "quarta-feira",
+          "inicio": 10,
+          "fim": 12
+        },
+        {
+          "dia": "quinta-feira",
+          "inicio": 8,
+          "fim": 10
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "analise_matematica_ii_2027_1",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Análise Matemática II",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 4,
+      "semestre": 1,
+      "modalidade": "B",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "s_afonso",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "terça-feira",
+          "inicio": 10,
+          "fim": 12
+        },
+        {
+          "dia": "sexta-feira",
+          "inicio": 16,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
+      "id": "analise_matematica_iii_2027_2",
+      "codigo": "",
+      "turma": "x",
+      "nome": "Análise Matemática III",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 4,
+      "semestre": 2,
+      "modalidade": "B",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "s_afonso",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "terça-feira",
+          "inicio": 8,
+          "fim": 10
+        },
+        {
+          "dia": "quarta-feira",
+          "inicio": 16,
+          "fim": 18
+        }
+      ],
+      "status": "atribuida"
     }
   ]
 }
