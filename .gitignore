@@ -33,6 +33,7 @@ htmlcov/
 # Bancos de dados locais (se usar SQLite para testes/dev)
 *.db
 *.sqlite3
+data/*.json
 
 # IDEs / Editores
 .vscode/
@@ -44,3 +45,6 @@ htmlcov/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Documentos e arquivos de configuração do usuário
+docs/*

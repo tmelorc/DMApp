@@ -1,0 +1,788 @@
+{
+  "meta": {
+    "ano_letivo": 2027,
+    "versao_schema": "1.0",
+    "departamento_padrao": "Matemática",
+    "tipo": "docentes"
+  },
+  "docentes": [
+    {
+      "id": "paula_malheiros",
+      "nome": "Ana Paula dos Santos Malheiros",
+      "email": "paula.malheiros@unesp.br",
+      "departamento": "Matemática",
+      "area": "EM",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 4.0,
+        "semestre_2": 4.0,
+        "total": 8.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 60,
+        "semestre_2": 60,
+        "total": 120
+      },
+      "disciplinas_atribuidas": [
+        "modelagem_matematica_para_a_educacao_basica_opt_matematica_2026_1",
+        "matematica_da_educacao_basica_matematica_2026_2"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "andreia_conrado",
+      "nome": "Andreia Lunkes Conrado",
+      "email": "andreia.conrado@unesp.br",
+      "departamento": "Matemática",
+      "area": "EM",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 4.0,
+        "semestre_2": 8.0,
+        "total": 12.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 60,
+        "semestre_2": 120,
+        "total": 180
+      },
+      "disciplinas_atribuidas": [
+        "comunicacao_tecnica_e_cientifica_ciencias_da_computacao_integral_2026_2",
+        "comunicacao_tecnica_e_cientifica_ciencias_da_computacao_noturno_2026_2",
+        "calculo_i_para_ecologos_ecologia_2026_1",
+        "matematica_elementar_do_ponto_de_vista_avancado_matematica_2026_2"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "carina_alves",
+      "nome": "Carina Alves Severo",
+      "email": "carina.alves@unesp.br",
+      "departamento": "Matemática",
+      "area": "M",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 4.0,
+        "semestre_2": 0,
+        "total": 4.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 60,
+        "semestre_2": 0,
+        "total": 60
+      },
+      "disciplinas_atribuidas": [
+        "calculo_diferencial_e_integral_iii_engenharia_ambiental_2026_1"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "eliris_rizziolli",
+      "nome": "Eliris Cristina Rizziolli",
+      "email": "eliris.rizziolli@unesp.br",
+      "departamento": "Matemática",
+      "area": "M",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 0,
+        "semestre_2": 0,
+        "total": 0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 0,
+        "semestre_2": 0,
+        "total": 0
+      },
+      "disciplinas_atribuidas": [],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "guilherme_hg_silva",
+      "nome": "Guilherme Henrique Gomes da Silva",
+      "email": "guilherme.hg.silva@unesp.br",
+      "departamento": "Matemática",
+      "area": "EM",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 8.0,
+        "semestre_2": 8.0,
+        "total": 16.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 120,
+        "semestre_2": 120,
+        "total": 240
+      },
+      "disciplinas_atribuidas": [
+        "geometria_analitica_e_algebra_linear_engenharia_ambiental_2026_2",
+        "geometria_analitica_e_algebra_linear_geologia_2026_1",
+        "geometria_analitica_plana_matematica_2026_1",
+        "geometria_analitica_espacial_matematica_2026_2"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "heloisa_silva1",
+      "nome": "Heloisa da Silva",
+      "email": "heloisa.silva1@unesp.br",
+      "departamento": "Matemática",
+      "area": "EM",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 4.0,
+        "semestre_2": 4.0,
+        "total": 8.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 60,
+        "semestre_2": 60,
+        "total": 120
+      },
+      "disciplinas_atribuidas": [
+        "algebra_linear_fisica_2026_1",
+        "educacao_inclusiva_opt_matematica_2026_2"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "jamil_v_pereira",
+      "nome": "Jamil Viana Pereira",
+      "email": "jamil.v.pereira@unesp.br",
+      "departamento": "Matemática",
+      "area": "M",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 8.0,
+        "semestre_2": 0,
+        "total": 8.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 120,
+        "semestre_2": 0,
+        "total": 120
+      },
+      "disciplinas_atribuidas": [
+        "calculo_diferencial_e_integral_iii_ciencias_da_computacao_noturno_2026_1",
+        "calculo_diferencial_e_integral_i_geologia_2026_1"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "lucas_mazzi",
+      "nome": "Lucas Carato Mazzi",
+      "email": "lucas.mazzi@unesp.br",
+      "departamento": "Matemática",
+      "area": "EM",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 0,
+        "semestre_2": 8.0,
+        "total": 8.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 0,
+        "semestre_2": 120,
+        "total": 120
+      },
+      "disciplinas_atribuidas": [
+        "matematica_aplicada_ciencias_biologicas_integral_2026_2",
+        "tecnologia_no_ensino_de_matematica_matematica_2026_2"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "marcelo_saia",
+      "nome": "Marcelo José Saia",
+      "email": "marcelo.saia@unesp.br",
+      "departamento": "Matemática",
+      "area": "M",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 8.0,
+        "semestre_2": 0,
+        "total": 8.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 120,
+        "semestre_2": 0,
+        "total": 120
+      },
+      "disciplinas_atribuidas": [
+        "calculo_diferencial_e_integral_i_ciencias_da_computacao_noturno_2026_1",
+        "funcoes_de_variavel_complexa_i_matematica_2026_1"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "marco_contessoto",
+      "nome": "Marco Antonio de Freitas Contessoto",
+      "email": "marco.contessoto@unesp.br",
+      "departamento": "Matemática",
+      "area": "M",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 22.0,
+        "semestre_2": 4.0,
+        "total": 26.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 90,
+        "semestre_2": 60,
+        "total": 150
+      },
+      "disciplinas_atribuidas": [
+        "calculo_diferencial_e_integral_iv_engenharia_ambiental_2026_2",
+        "espacos_metricos_3a_1s"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "mc_gadotti",
+      "nome": "Marta Cilene Gadotti",
+      "email": "mc.gadotti@unesp.br",
+      "departamento": "Matemática",
+      "area": "M",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 0,
+        "semestre_2": 4.0,
+        "total": 4.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 0,
+        "semestre_2": 60,
+        "total": 60
+      },
+      "disciplinas_atribuidas": [
+        "funcoes_de_variavel_complexa_ii_matematica_2026_2"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "rawlilson_o_araujo",
+      "nome": "Rawlilson de Oliveira Araujo",
+      "email": "rawlilson.o.araujo@unesp.br",
+      "departamento": "Matemática",
+      "area": "M",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 4.0,
+        "semestre_2": 10.0,
+        "total": 14.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 60,
+        "semestre_2": 150,
+        "total": 210
+      },
+      "disciplinas_atribuidas": [
+        "calculo_diferencial_e_integral_iii_ciencias_da_computacao_integral_2026_1",
+        "calculo_diferencial_e_integral_ii_ciencias_da_computacao_integral_2026_2",
+        "calculo_iv_fisica_2026_2"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "renata_zotin",
+      "nome": "Renata Zotin Gomes de Oliveira",
+      "email": "renata.zotin@unesp.br",
+      "departamento": "Matemática",
+      "area": "M",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 0,
+        "semestre_2": 4.0,
+        "total": 4.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 0,
+        "semestre_2": 60,
+        "total": 60
+      },
+      "disciplinas_atribuidas": [
+        "calculo_diferencial_e_integral_ii_engenharia_ambiental_2026_2"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "ronaldo",
+      "nome": "Ronaldo André Lopes",
+      "email": "ronaldo.a.lopes@unesp.br",
+      "departamento": "Matemática",
+      "area": "EM",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 10.0,
+        "semestre_2": 8.0,
+        "total": 18.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 150,
+        "semestre_2": 120,
+        "total": 270
+      },
+      "disciplinas_atribuidas": [
+        "introducao_as_tecnologias_digitais_na_educacao_ciencias_biologicas_integral_2026_2",
+        "introducao_as_tecnologias_digitais_na_educacao_ciencias_biologicas_noturno_2026_2",
+        "calculo_diferencial_e_integral_ii_ciencias_da_computacao_noturno_2026_2",
+        "calculo_iii_fisica_2026_1",
+        "vetores_e_geometria_analitica_fisica_2026_1"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "roger_miarka",
+      "nome": "Roger Miarka",
+      "email": "roger.miarka@unesp.br",
+      "departamento": "Matemática",
+      "area": "EM",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 3.0,
+        "semestre_2": 8.0,
+        "total": 11.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 45,
+        "semestre_2": 120,
+        "total": 165
+      },
+      "disciplinas_atribuidas": [
+        "matematica_aplicada_ciencias_biologicas_noturno_2026_1",
+        "algebra_linear_ciencias_da_computacao_integral_2026_2",
+        "algebra_linear_ciencias_da_computacao_noturno_2026_2"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "rubia_amaral",
+      "nome": "Rubia Barcelos Amaral",
+      "email": "rubia.amaral@unesp.br",
+      "departamento": "Matemática",
+      "area": "EM",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 4.0,
+        "semestre_2": 8.0,
+        "total": 12.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 60,
+        "semestre_2": 120,
+        "total": 180
+      },
+      "disciplinas_atribuidas": [
+        "geometria_euclidiana_espacial_matematica_2026_1",
+        "desenho_geometrico_e_geometria_descritiva_matematica_2026_2",
+        "geometria_euclidiana_plana_matematica_2026_2"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "sd_cardell",
+      "nome": "Sara Díaz Cardell",
+      "email": "sd.cardell@unesp.br",
+      "departamento": "Matemática",
+      "area": "M",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 0,
+        "semestre_2": 12.0,
+        "total": 12.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 0,
+        "semestre_2": 180,
+        "total": 180
+      },
+      "disciplinas_atribuidas": [
+        "calculo_ii_para_ecologos_ecologia_2026_2",
+        "calculo_i_fisica_2026_1",
+        "calculo_diferencial_e_integral_ii_geologia_2026_2"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "s_afonso",
+      "nome": "Suzete Maria Silva Afonso",
+      "email": "s.afonso@unesp.br",
+      "departamento": "Matemática",
+      "area": "M",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 10.0,
+        "semestre_2": 4.0,
+        "total": 14.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 150,
+        "semestre_2": 60,
+        "total": 210
+      },
+      "disciplinas_atribuidas": [
+        "analise_i_2027_1",
+        "analise_matematica_ii_2027_1",
+        "analise_matematica_iii_2027_2"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "thais_monis",
+      "nome": "Thais Fernanda Mendes Monis",
+      "email": "thais.monis@unesp.br",
+      "departamento": "Matemática",
+      "area": "M",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 8.0,
+        "semestre_2": 4.0,
+        "total": 12.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 120,
+        "semestre_2": 60,
+        "total": 180
+      },
+      "disciplinas_atribuidas": [
+        "calculo_diferencial_e_integral_i_ciencias_da_computacao_integral_2026_1",
+        "calculo_diferencial_e_integral_i_engenharia_ambiental_2026_1",
+        "espacos_topologicos_2027_2"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "thiago_melo",
+      "nome": "Thiago de Melo",
+      "email": "thiago.melo@unesp.br",
+      "departamento": "Matemática",
+      "area": "M",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 4.0,
+        "semestre_2": 8.0,
+        "total": 12.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 60,
+        "semestre_2": 120,
+        "total": 180
+      },
+      "disciplinas_atribuidas": [
+        "estruturas_algebricas_i_2027_1",
+        "estruturas_algebricas_ii_2027_2",
+        "geometria_diferencial_2027_2"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "zaqueu_oliveira",
+      "nome": "Zaqueu Vieira Oliveira",
+      "email": "zaqueu.oliveira@unesp.br",
+      "departamento": "Matemática",
+      "area": "EM",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 5.0,
+        "semestre_2": 4.0,
+        "total": 9.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 75,
+        "semestre_2": 60,
+        "total": 135
+      },
+      "disciplinas_atribuidas": [
+        "historia_da_matematica_matematica_2026_2",
+        "conteudo_metodologia_do_ensino_de_matematica_pedagogia_2026_1"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    },
+    {
+      "id": "euler",
+      "nome": "Euler",
+      "email": "euler",
+      "departamento": "Matemática",
+      "area": "S",
+      "ativo": true,
+      "carga_minima_creditos": null,
+      "carga_maxima_creditos": null,
+      "creditos_atribuidos": {
+        "semestre_1": 8.0,
+        "semestre_2": 0,
+        "total": 8.0
+      },
+      "carga_horaria_atribuida": {
+        "semestre_1": 120,
+        "semestre_2": 0,
+        "total": 120
+      },
+      "disciplinas_atribuidas": [
+        "logica_matematica_ciencias_da_computacao_integral_2026_1",
+        "logica_matematica_ciencias_da_computacao_noturno_2026_1"
+      ],
+      "preferencias": {
+        "dias_indisponiveis": [],
+        "horarios_indisponiveis": [],
+        "areas_interesse": []
+      },
+      "afastamento": {
+        "em_afastamento": false,
+        "tipo": null,
+        "periodo": null
+      },
+      "observacoes": ""
+    }
+  ]
+}

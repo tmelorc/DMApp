@@ -1,0 +1,9 @@
+O arquivo grade-2027-curriculo-2023.json foi gerado com as 60 disciplinas da Portaria nº 169 (Currículo 2023), seguindo todas as suas regras:   
+
+Por modalidade: 25 Comum (C), 18 Licenciatura (L) e 17 Bacharelado (B)
+
+Por ano: 8 (1º ano), 14 (2º ano), 18 (3º ano) e 20 (4º ano, incluindo as optativas)
+
+Por departamento: 41 Matemática, 11 Educação (incluindo PROGRADMAT — Libras, Educação Especial e Inclusiva), 5 DEMAC e 3 Física
+
+Campos aplicados: "curso": "Matemática", "grade": "2027" no meta, horários agrupados em um único bloco por disciplina, creditos / carga_horaria calculados a partir das horas semanais (1h = 1 cr / 15h) e observações em vermelho preservadas no atributo "obs"
