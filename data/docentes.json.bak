@@ -331,14 +331,14 @@
       "carga_minima_creditos": null,
       "carga_maxima_creditos": null,
       "creditos_atribuidos": {
-        "semestre_1": 22.0,
+        "semestre_1": 20.0,
         "semestre_2": 4.0,
-        "total": 26.0
+        "total": 24.0
       },
       "carga_horaria_atribuida": {
-        "semestre_1": 90,
+        "semestre_1": 60,
         "semestre_2": 60,
-        "total": 150
+        "total": 120
       },
       "disciplinas_atribuidas": [
         "calculo_diferencial_e_integral_iv_engenharia_ambiental_2026_2",
@@ -752,7 +752,7 @@
     {
       "id": "euler",
       "nome": "Euler",
-      "email": "euler",
+      "email": "euler@",
       "departamento": "Matemática",
       "area": "S",
       "ativo": true,

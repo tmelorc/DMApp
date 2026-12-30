@@ -51,8 +51,8 @@ class DistroTab(QWidget):
 
         # --- Painel Lateral ---
         painel = QWidget()
-        painel.setMinimumWidth(370)
-        painel.setMaximumWidth(400)
+        # painel.setMinimumWidth(370)
+        # painel.setMaximumWidth(400)
         p_layout = QVBoxLayout(painel)
         self.painel = painel
 

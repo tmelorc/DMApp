@@ -232,8 +232,8 @@ class ScheduleView(QGraphicsView):
 
         y_inicio_grade = self.ALTURA_HEADER_DIA + self.GAP_HEADER_GRADE
 
-        pen_borda = QPen(QColor("#D0D0D0"), 1.0)
-        pen_hora = QPen(QColor("#E6E6E6"), 1.0)
+        pen_borda = QPen(QColor("#B8B8B8"), 1.0)
+        pen_hora = QPen(QColor("#c7c7c7"), 1.0)
         fonte_header = QFont()
         fonte_header.setPointSize(9)
         fonte_header.setBold(True)

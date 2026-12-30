@@ -224,16 +224,28 @@ class MainWindow(QMainWindow):
         self.tabs.addTab(self.tab_docentes, "Docentes")
 
     def _criar_statusbar(self) -> None:
+        # self.statusBar.setMinimumHeight(24)
+        self.statusBar().setStyleSheet("""
+        QStatusBar {min-height: 32px;}
+    QStatusBar, QStatusBar QWidget {
+        font-size: 14px; 
+    }
+""")
         self.lbl_info = QLabel()
         self.lbl_conflitos = QLabel()
         self.lbl_dirty = QLabel()
         self.lbl_arquivo_status = QLabel()
-        self.lbl_arquivo_status.setStyleSheet(
-            "padding-left: 2px; padding-right: 8px; color: #ff3300; font: bold; font-size: 14px;")
-        self.statusBar().addWidget(self.lbl_arquivo_status)
-        self.statusBar().addWidget(self.lbl_info, 1)
+
+        self.statusBar().addPermanentWidget(self.lbl_arquivo_status)
+        self.statusBar().addPermanentWidget(self.lbl_dirty, 1)
         self.statusBar().addPermanentWidget(self.lbl_conflitos)
-        self.statusBar().addPermanentWidget(self.lbl_dirty)
+        self.statusBar().addPermanentWidget(self.lbl_info)
+
+        self.lbl_arquivo_status.setStyleSheet(
+            "padding-left: 8px; padding-right: 8px; font: bold;")
+        self.lbl_dirty.setStyleSheet(
+            "padding-left: 8px; padding-right: 8px; font: bold; color: #E61C1C;")
+        self.lbl_info.setStyleSheet("padding-right: 8px;")
 
     def atualizar_tudo(self) -> None:
         self.tab_distro.atualizar()
@@ -244,18 +256,19 @@ class MainWindow(QMainWindow):
     def atualizar_status(self) -> None:
         if self.tabs.currentWidget() is self.tab_docentes:
             self.lbl_arquivo_status.setText(
-                f"Arquivo: {self.service.repo.docentes_path.name}")
+                f"[ {self.service.repo.docentes_path.name} ]")
             self.lbl_info.setText(self.tab_docentes.resumo())
             self.lbl_conflitos.clear()
             self.lbl_dirty.setText(
-                "Alterações não salvas" if self.service.dirty else "Salvo")
+                "[ Alterações não salvas ]" if self.service.dirty else "[ Salvo ]")
             self._atualizar_titulos_abas()
             return
 
         aba_atual = self.tabs.currentWidget()
         tipo = "grade" if aba_atual is self.tab_grade else "distro"
+
         self.lbl_arquivo_status.setText(
-            f"Arquivo: {self.service.get_nome_arquivo(tipo)}")
+            f"[ {self.service.get_nome_arquivo(tipo)} ]")
 
         if aba_atual is self.tab_grade:
             n_disc = len(self.service.disciplinas_grade)
@@ -267,12 +280,20 @@ class MainWindow(QMainWindow):
             self.service.detectar_conflitos_docentes(self.semestre_atual))
 
         self.lbl_info.setText(
-            f" {n_disc} disciplinas | {n_doc} docentes | {self.semestre_atual}º Semestre"
+            f"{n_disc} disciplinas | {n_doc} docentes | {self.semestre_atual}º Semestre"
         )
-        self.lbl_conflitos.setText(f"Conflitos: {conflitos}  |  ")
+
+        if conflitos > 0:
+            self.lbl_conflitos.setText(f"[ {conflitos} conflito(s) ]")
+            self.lbl_conflitos.setStyleSheet(
+                "padding-left: 8px; padding-right: 8px; font: bold; color: #E61C1C;")
+        else:
+            self.lbl_conflitos.clear()
+
         self.lbl_dirty.setText(
-            "Alterações não salvas" if self.service.dirty else "Salvo"
+            "[ Alterações não salvas ]" if self.service.dirty else "[ Salvo ]"
         )
+
         self._atualizar_titulos_abas()
 
     def _ao_trocar_semestre(self) -> None:

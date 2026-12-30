@@ -318,6 +318,9 @@ class DMService:
                 f"para a disciplina '{disc_id}' (total: {len(disc.horarios)})."
             )
 
+        if disc.horarios[indice_horario] == novo_horario:
+            return
+
         disc.horarios[indice_horario] = novo_horario
 
         if origem == "grade":

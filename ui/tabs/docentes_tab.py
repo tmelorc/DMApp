@@ -35,7 +35,8 @@ class DocenteDialog(QDialog):
     def __init__(self, docente: Docente | None = None, parent=None):
         super().__init__(parent)
         self.setWindowTitle("Editar docente" if docente else "Novo docente")
-        self.setMinimumWidth(420)
+        self.setMinimumWidth(650)
+        self.setMinimumHeight(400)
         form = QFormLayout(self)
 
         self.ed_nome = QLineEdit(docente.nome if docente else "")
@@ -50,6 +51,18 @@ class DocenteDialog(QDialog):
         self.sp_max = self._criar_spin(
             docente.carga_maxima_creditos if docente else None)
         self.ed_obs = QPlainTextEdit(docente.observacoes if docente else "")
+        self.ed_atr = QPlainTextEdit()
+        if docente:
+            atribuicoes = ["Disciplina - Curso - Créditos - Semestre\n"]
+            atribuicoes += [
+                " - ".join([disc.nome, disc.curso,
+                            str(disc.creditos), str(disc.semestre)])
+                for disc_id in docente.disciplinas_atribuidas
+                if (disc := parent.service.get_disciplina(disc_id)) is not None
+            ]
+            txt = "\n".join(atribuicoes)
+            self.ed_atr.setPlainText(txt)
+            self.ed_atr.setReadOnly(True)
 
         form.addRow("Nome*", self.ed_nome)
         form.addRow("E-mail*", self.ed_email)
@@ -58,6 +71,7 @@ class DocenteDialog(QDialog):
         form.addRow("", self.chk_ativo)
         form.addRow("Carga mínima (créditos)", self.sp_min)
         form.addRow("Carga máxima (créditos)", self.sp_max)
+        form.addRow("Atribuições", self.ed_atr)
         form.addRow("Observações", self.ed_obs)
 
         botoes = QDialogButtonBox(
