@@ -33,7 +33,6 @@ htmlcov/
 # Bancos de dados locais (se usar SQLite para testes/dev)
 *.db
 *.sqlite3
-data/*.json
 
 # IDEs / Editores
 .vscode/
@@ -48,5 +47,6 @@ desktop.ini
 
 # Documentos e arquivos de configuração do usuário
 docs/*
+data/*
 relatorio-analise*
 README
