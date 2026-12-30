@@ -7,6 +7,7 @@ from PyQt6.QtWidgets import QGraphicsScene, QGraphicsView, QMenu
 
 from core.models import Disciplina, Horario, Atribuicao
 from core.service import DMService, normalizar_texto
+from core.theme import ThemeManager
 from ui.widgets.course_item import CourseBlockItem
 
 
@@ -47,6 +48,7 @@ class ScheduleView(QGraphicsView):
     def __init__(self, service: DMService, mostrar_docentes: bool = True, colorir_por_ano: bool = False, parent=None):
         super().__init__(parent)
         self.service = service
+        self.theme = ThemeManager()
         self.mostrar_docentes = mostrar_docentes
         self.colorir_por_ano = colorir_por_ano
 

@@ -206,11 +206,13 @@ class MainWindow(QMainWindow):
         dias.setStyleSheet("margin-right: 6px;")
         toolbar.addWidget(dias)
         self.checks_dia: dict[str, QCheckBox] = {}
-        for dia in self.service.dias_semana:
+        for i, dia in enumerate(self.service.dias_semana):
             check = QCheckBox(dia[:3].capitalize())
             check.setToolTip(dia.capitalize())
             check.setChecked(True)
             check.setStyleSheet("margin-right: 12px;")
+            if i == 5:
+                check.setStyleSheet("margin-right: 0px;")
             check.toggled.connect(self._ao_alternar_dias)
             toolbar.addWidget(check)
             self.checks_dia[dia] = check
@@ -222,14 +224,18 @@ class MainWindow(QMainWindow):
         toolbar.addWidget(somente)
 
         self.checks_filtro_dia: dict[str, QCheckBox] = {}
-        for dia in self.service.dias_semana:
+        for i, dia in enumerate(self.service.dias_semana):
             check = QCheckBox(dia[:3].capitalize())
             check.setToolTip(dia.capitalize())
             check.setChecked(True)
             check.setStyleSheet("margin-right: 12px;")
+            if i == 5:
+                check.setStyleSheet("margin-right: 0px;")
             check.toggled.connect(self._ao_filtrar_dias)
             toolbar.addWidget(check)
             self.checks_filtro_dia[dia] = check
+
+        toolbar.addSeparator()
 
         btn_todos = QPushButton("Todos", )
         btn_todos.clicked.connect(self._exibir_em_todos)

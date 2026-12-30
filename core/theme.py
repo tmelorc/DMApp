@@ -15,9 +15,10 @@ def _normalizar(texto: str) -> str:
 CORES_PADRAO = {
     "interface": {
         "header_fundo": "#3F557A",
+        "header_borda": "#374A6A",
         "header_texto": "#FFFFFF",
-        "borda_grade": "#D0D0D0",
-        "linha_hora": "#E6E6E6",
+        "borda_grade": "#B8B8B8",
+        "linha_hora": "#c7c7c7",
         "texto_hora": "#555555",
         "guias": "#F2F2F2",
     },
