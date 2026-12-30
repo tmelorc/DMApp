@@ -1,6 +1,6 @@
 # todo: ao editar coisas na distro, as edições mudam na grade. mas isso pode ser perigoso, pois vai alterar o json oficial da grade do curso. talvez usar dois arquivos separados.
 # todo: arrumar o path para data/grade-teste.json pois ao chamar de outras pastas no temrinal, o app não acha o path
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QAction, QKeySequence, QShortcut
 from PyQt6.QtWidgets import (
     QCheckBox,
@@ -12,6 +12,7 @@ from PyQt6.QtWidgets import (
     QLabel,
     QMainWindow,
     QMessageBox,
+    QPushButton,
     QSplitter,
     QTabWidget,
     QToolBar,
@@ -22,6 +23,7 @@ from PyQt6.QtWidgets import (
 from pathlib import Path
 from core.server_sync import baixar_arquivos_padrao
 from core.service import DMService
+from core.recentes import ArquivosRecentes, detectar_tipo
 from ui.tabs.docentes_tab import DocentesTab
 from ui.tabs.distro_tab import DistroTab
 from ui.tabs.grade_tab import GradeTab
@@ -35,11 +37,12 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 class MainWindow(QMainWindow):
     def __init__(self, service: DMService):
         super().__init__()
-        self.service = service
-        self.semestre_atual: int = 1
-
         self.resize(1280, 760)
         self._atualizar_titulo()
+
+        self.service = service
+        self.semestre_atual: int = 1
+        self.recentes = ArquivosRecentes()
 
         self._criar_acoes()
         self._criar_menus()
@@ -57,24 +60,26 @@ class MainWindow(QMainWindow):
 
     def _criar_acoes(self) -> None:
 
-        # self.acao_abrir = QAction("&Abrir...", self)
-
-        self.acao_novo = QAction("Novo", self)
+        self.acao_novo = QAction("&Novo", self)
         self.acao_novo.setShortcut("Ctrl+N")
         self.acao_novo.triggered.connect(
             lambda: self._novo_arquivo(tipo="distro"))
 
         self.acao_abrir_grade = QAction("Abrir &Grade...", self)
-        self.acao_abrir_grade.setShortcut("Ctrl+Shift+G")
+        # self.acao_abrir_grade.setShortcut("Ctrl+Shift+G")
         self.acao_abrir_grade.triggered.connect(
             lambda: self._abrir_arquivo(tipo="grade"))
 
         self.acao_abrir_distro = QAction("Abrir &Distro...", self)
-        self.acao_abrir_distro.setShortcut("Ctrl+Shift+D")
+        # self.acao_abrir_distro.setShortcut("Ctrl+Shift+D")
         self.acao_abrir_distro.triggered.connect(
             lambda: self._abrir_arquivo(tipo="distro"))
 
-        self.acao_salvar = QAction("Salvar", self)
+        self.acao_abrir_docente = QAction("Abrir Do&centes...", self)
+        self.acao_abrir_docente.triggered.connect(
+            lambda _: self._abrir_arquivo("docentes"))
+
+        self.acao_salvar = QAction("&Salvar", self)
         self.acao_salvar.setShortcut(QKeySequence.StandardKey.Save)
         self.acao_salvar.triggered.connect(self.salvar_dados)
 
@@ -147,6 +152,10 @@ class MainWindow(QMainWindow):
         menu_arquivo.addAction(self.acao_novo)
         menu_arquivo.addAction(self.acao_abrir_distro)
         menu_arquivo.addAction(self.acao_abrir_grade)
+        menu_arquivo.addAction(self.acao_abrir_docente)
+        menu_arquivo.addSeparator()
+        self.menu_recentes = menu_arquivo.addMenu("Documentos &Recentes")
+        self._atualizar_menu_recentes()
         menu_arquivo.addSeparator()
         menu_arquivo.addAction(self.acao_salvar)
         menu_arquivo.addAction(self.acao_salvar_como)
@@ -193,18 +202,47 @@ class MainWindow(QMainWindow):
         toolbar.addSeparator()
 
         # Dias da semana
-        # dias = QLabel("Dias:")
-        # dias.setStyleSheet("margin-right: 12px;")
-        # toolbar.addWidget(dias)
+        dias = QLabel("Exibir:")
+        dias.setStyleSheet("margin-right: 6px;")
+        toolbar.addWidget(dias)
         self.checks_dia: dict[str, QCheckBox] = {}
         for dia in self.service.dias_semana:
-            check = QCheckBox(dia[:3].upper())
+            check = QCheckBox(dia[:3].capitalize())
             check.setToolTip(dia.capitalize())
             check.setChecked(True)
             check.setStyleSheet("margin-right: 12px;")
             check.toggled.connect(self._ao_alternar_dias)
             toolbar.addWidget(check)
             self.checks_dia[dia] = check
+
+        # Filtro somente em...
+        toolbar.addSeparator()
+        somente = QLabel("Somente em:")
+        somente.setStyleSheet("margin-right: 6px;")
+        toolbar.addWidget(somente)
+
+        self.checks_filtro_dia: dict[str, QCheckBox] = {}
+        for dia in self.service.dias_semana:
+            check = QCheckBox(dia[:3].capitalize())
+            check.setToolTip(dia.capitalize())
+            check.setChecked(True)
+            check.setStyleSheet("margin-right: 12px;")
+            check.toggled.connect(self._ao_filtrar_dias)
+            toolbar.addWidget(check)
+            self.checks_filtro_dia[dia] = check
+
+        btn_todos = QPushButton("Todos", )
+        btn_todos.clicked.connect(self._exibir_em_todos)
+        toolbar.addWidget(btn_todos)
+
+        cor = self.service.theme.get("interface", "header_fundo", "#3F557A")
+        toolbar.setStyleSheet(f"""
+        QToolBar::separator {{
+            background: {cor};
+            width: 2px;
+            margin: 4px 10px;
+        }}
+    """)
 
     def _criar_area_central(self) -> None:
         self.tabs = QTabWidget()
@@ -280,7 +318,7 @@ class MainWindow(QMainWindow):
             self.service.detectar_conflitos_docentes(self.semestre_atual))
 
         self.lbl_info.setText(
-            f"{n_disc} disciplinas | {n_doc} docentes | {self.semestre_atual}º Semestre"
+            f"[ {n_disc} disciplinas | {n_doc} docentes | {self.semestre_atual}º Semestre ]"
         )
 
         if conflitos > 0:
@@ -327,6 +365,7 @@ class MainWindow(QMainWindow):
             return False
 
         self.atualizar_status()
+        self._registrar_recente(getattr(repo, atributo))
         return True
 
     def salvar_dados_como(self) -> bool:
@@ -522,7 +561,7 @@ class MainWindow(QMainWindow):
 
         self.atualizar_status()
 
-    def _abrir_arquivo(self, tipo: str) -> None:
+    def old_abrir_arquivo(self, tipo: str) -> None:
         if tipo not in ("grade", "distro"):
             return
 
@@ -556,6 +595,37 @@ class MainWindow(QMainWindow):
         # self.atualizar_tudo()
         # self._atualizar_status_arquivo(self.tabs.currentIndex())
         self.atualizar_status()
+
+    def _abrir_arquivo(self, tipo: str) -> None:
+        caminho, _ = QFileDialog.getOpenFileName(
+            self, f"Abrir arquivo de {tipo}", "", "Arquivos JSON (*.json)")
+        if caminho:
+            self._abrir_caminho(caminho, tipo)
+
+    def _abrir_caminho(self, caminho: str, tipo: str) -> bool:
+        if getattr(self.service, f"dirty_{tipo}"):
+            resp = QMessageBox.question(
+                self, "Abrir",
+                f"As alterações não salvas de {tipo} serão perdidas. Continuar?")
+            if resp != QMessageBox.StandardButton.Yes:
+                return False
+
+        carregar, aba = {
+            "grade": (self.service.carregar_grade, self.tab_grade),
+            "distro": (self.service.carregar_distro, self.tab_distro),
+            "docentes": (self.service.carregar_docentes, self.tab_docentes),
+        }[tipo]
+
+        try:
+            carregar(caminho)
+        except Exception as exc:
+            QMessageBox.critical(self, "Erro ao abrir", str(exc))
+            return False
+
+        self.tabs.setCurrentWidget(aba)
+        self.atualizar_tudo()
+        self._registrar_recente(caminho)
+        return True
 
     def _atualizar_titulo(self) -> None:
         # caminho = self.service.repo.grade_path
@@ -723,3 +793,65 @@ class MainWindow(QMainWindow):
     def _sincronizar_botao_painel(self) -> None:
         painel = self.tabs.currentWidget().painel
         self.acao_painel.setChecked(not painel.isHidden())
+
+    def _atualizar_menu_recentes(self) -> None:
+        self.menu_recentes.clear()
+        caminhos = self.recentes.listar()
+
+        for caminho in caminhos:
+            # "&&" mostra um "&" literal, em vez de criar um atalho
+            acao = self.menu_recentes.addAction(caminho.replace("&", "&&"))
+            acao.triggered.connect(
+                lambda _, c=caminho: self._abrir_recente(c))
+
+        if not caminhos:
+            self.menu_recentes.addAction("(vazio)").setEnabled(False)
+
+        self.menu_recentes.addSeparator()
+        limpar = self.menu_recentes.addAction("Limpar lista")
+        limpar.setEnabled(bool(caminhos))
+        limpar.triggered.connect(self._limpar_recentes)
+
+    def _limpar_recentes(self) -> None:
+        self.recentes.limpar()
+        self._atualizar_menu_recentes()
+
+    def _abrir_recente(self, caminho: str) -> None:
+        if not Path(caminho).is_file():
+            QMessageBox.warning(
+                self, "Arquivo não encontrado",
+                f"O arquivo não existe mais e será retirado da lista:\n{caminho}")
+            self.recentes.remover(caminho)
+            QTimer.singleShot(0, self._atualizar_menu_recentes)
+            return
+
+        try:
+            tipo = detectar_tipo(caminho)
+        except (OSError, ValueError) as exc:
+            QMessageBox.critical(self, "Erro ao abrir", str(exc))
+            return
+
+        self._abrir_caminho(caminho, tipo)
+
+    def _registrar_recente(self, caminho) -> None:
+        self.recentes.adicionar(caminho)
+        QTimer.singleShot(0, self._atualizar_menu_recentes)
+
+    def _ao_filtrar_dias(self) -> None:
+        marcados = {d for d, c in self.checks_filtro_dia.items()
+                    if c.isChecked()}
+        # None = todos marcados, sem filtro
+        filtro = None if len(marcados) == len(
+            self.checks_filtro_dia) else marcados
+
+        for aba in (self.tab_distro, self.tab_grade):
+            view = aba.schedule_view
+            view.dias_filtro = filtro
+            view.renderizar(view._ultimas_disciplinas,
+                            view._ultimos_conflitantes)
+
+    def _exibir_em_todos(self):
+        for cb in self.checks_filtro_dia.values():
+            cb.setChecked(True)
+        for cb in self.checks_dia.values():
+            cb.setChecked(True)

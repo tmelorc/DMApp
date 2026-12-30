@@ -35,7 +35,7 @@ class ScheduleView(QGraphicsView):
     GAP_BLOCO = 5.0
     GAP_ENTRE_DIAS = 10.0  # Espaço visual entre as colunas dos dias
     GAP_HEADER_GRADE = 10.0    # Espaço vertical entre o header do dia e o 1º horário
-    ALTURA_HORA = 62.0
+    ALTURA_HORA = 42.0
 
     # CORES_ANO = {
     #     1: "#6EE7B7",  # Verde
@@ -58,6 +58,7 @@ class ScheduleView(QGraphicsView):
         self._ultimos_x_dias: List[float] = []
         self._ultimas_larguras_dias: List[float] = []
         self.dias_ocultos: set[str] = set()
+        self.dias_filtro: set[str] | None = None
 
         self.scene_grade = QGraphicsScene(self)
         self.setScene(self.scene_grade)
@@ -126,6 +127,9 @@ class ScheduleView(QGraphicsView):
         por_dia: Dict[str, List[Tuple[Disciplina, int, Horario]]
                       ] = defaultdict(list)
         for disc in self._ultimas_disciplinas:
+            if self.dias_filtro is not None and any(
+                    h.dia not in self.dias_filtro for h in disc.horarios):
+                continue
             for idx, h in enumerate(disc.horarios):
                 if h.dia in dias:
                     por_dia[h.dia].append((disc, idx, h))

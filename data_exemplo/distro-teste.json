@@ -2,7 +2,7 @@
   "meta": {
     "tipo": "distro",
     "ano": 2027,
-    "versao_schema": "1.0",
+    "versao_schema": "1",
     "modalidades": {
       "C": "Comum",
       "B": "Bacharelado",

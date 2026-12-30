@@ -1,3 +1,4 @@
+import json
 import re
 import unicodedata
 import warnings
@@ -499,5 +500,21 @@ class DMService:
 
     def recarregar_docentes(self) -> None:
         self.docentes = self.repo.carregar_docentes()
+        self.recalcular_cargas()
+        self.dirty_docentes = False
+
+    def carregar_docentes(self, path: str | Path) -> None:
+        alvo = Path(path)
+        raw = json.loads(alvo.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict) or "docentes" not in raw:
+            raise ValueError("Este não é um arquivo de docentes.")
+
+        anterior = self.repo.docentes_path
+        self.repo.docentes_path = alvo
+        try:
+            self.docentes = self.repo.carregar_docentes()
+        except Exception:
+            self.repo.docentes_path = anterior
+            raise
         self.recalcular_cargas()
         self.dirty_docentes = False
