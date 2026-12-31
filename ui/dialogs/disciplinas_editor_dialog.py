@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import List
 
 from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QKeySequence, QShortcut
+from PyQt6.QtGui import QKeySequence, QShortcut, QBrush, QColor
 from PyQt6.QtWidgets import (
     QComboBox,
     QDialog,
@@ -98,6 +98,7 @@ class DisciplinasEditorDialog(QDialog):
 
         # Tabela com todas as disciplinas da origem
         self.tabela = QTableWidget(0, 7)
+
         self.tabela.setHorizontalHeaderLabels(
             ["Código", "Nome", "Curso", "Ano", "Sem.", "Depto", "Docente"]
         )
@@ -125,6 +126,7 @@ class DisciplinasEditorDialog(QDialog):
             )
         self.tabela.itemDoubleClicked.connect(
             lambda *_: self._editar_selecionada())
+
         layout.addWidget(self.tabela, 1)
 
         # Botões de ação
@@ -264,6 +266,8 @@ class DisciplinasEditorDialog(QDialog):
         layout_principal.addLayout(lay_rodape)
 
     def _popular_tabela(self) -> None:
+        self.tabela.setSortingEnabled(False)
+
         busca = _normalizar(self.txt_busca.text())
         self.tabela.setRowCount(0)
 
@@ -298,11 +302,29 @@ class DisciplinasEditorDialog(QDialog):
                 d.departamento,
                 docentes_txt
             ]
+
+            texto = QBrush(QColor("#111111"))
+            if self.origem == "grade":
+                cor = QBrush(
+                    QColor(self.service.theme.get_cor_ano(d.ano)).lighter(130))
+                texto = QBrush(
+                    QColor(self.service.theme.get_cor_ano(d.ano)).darker(180))
+            if self.origem == "distro":
+                cor = QBrush(
+                    QColor(self.service.theme.get_cor_curso(d.curso)).lighter(130))
+                texto = QBrush(
+                    QColor(self.service.theme.get_cor_curso(d.curso)).darker(180))
+
             for col, val in enumerate(valores):
                 item = QTableWidgetItem(str(val))
                 if col == 0:
                     item.setData(Qt.ItemDataRole.UserRole, d)
                 self.tabela.setItem(row, col, item)
+                if item is not None:
+                    item.setBackground(cor)
+                    item.setForeground(texto)
+
+        self.tabela.setSortingEnabled(True)
 
     def _popular_lista(self) -> None:
         filtro = self.txt_busca.text().strip().lower()
@@ -414,8 +436,6 @@ class DisciplinasEditorDialog(QDialog):
         if dlg.exec():
             self.alterado = True
             self._popular_tabela()
-
-    from PyQt6.QtWidgets import QMessageBox
 
     def _remover_disciplina(self) -> None:
         row = self.tabela.currentRow()

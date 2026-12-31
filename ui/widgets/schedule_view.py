@@ -30,13 +30,14 @@ class ScheduleView(QGraphicsView):
     HORA_FIM = 23
     LARGURA_HEADER_HORA = 60.0
     ALTURA_HEADER_DIA = 34.0
-    LARGURA_BLOCO = 150.0      # Largura fixa de todas as caixas de disciplina
+    LARGURA_BLOCO = 156.0      # Largura fixa de todas as caixas de disciplina
     LARGURA_DIA_MIN = 158.0    # Largura mínima de uma coluna de dia
     MARGEM_X_BLOCO = 3.0
-    GAP_BLOCO = 5.0
+    GAP_BLOCO = 5.0  # gap horizontal entre blocos de disciplinas
     GAP_ENTRE_DIAS = 10.0  # Espaço visual entre as colunas dos dias
     GAP_HEADER_GRADE = 10.0    # Espaço vertical entre o header do dia e o 1º horário
-    ALTURA_HORA = 42.0
+    ALTURA_HORA = 54.0
+    GAP_HORA = 5.0
 
     # CORES_ANO = {
     #     1: "#6EE7B7",  # Verde
@@ -45,8 +46,9 @@ class ScheduleView(QGraphicsView):
     #     4: "#FDA4AF",  # Coral
     # }
 
-    def __init__(self, service: DMService, mostrar_docentes: bool = True, colorir_por_ano: bool = False, parent=None):
+    def __init__(self, service: DMService, tipo, mostrar_docentes: bool = True, colorir_por_ano: bool = False, parent=None):
         super().__init__(parent)
+        self.tipo = tipo
         self.service = service
         self.theme = ThemeManager()
         self.mostrar_docentes = mostrar_docentes
@@ -61,6 +63,9 @@ class ScheduleView(QGraphicsView):
         self._ultimas_larguras_dias: List[float] = []
         self.dias_ocultos: set[str] = set()
         self.dias_filtro: set[str] | None = None
+
+        # função(menu, disciplina), definida pela janela
+        self.menu_extra = None
 
         self.scene_grade = QGraphicsScene(self)
         self.setScene(self.scene_grade)
@@ -205,6 +210,7 @@ class ScheduleView(QGraphicsView):
                 )
 
                 item = CourseBlockItem(
+                    tipo=self.tipo,
                     disciplina=disc,
                     curso=disc.curso,
                     horario_idx=h_idx,
@@ -342,6 +348,10 @@ class ScheduleView(QGraphicsView):
         acao_limpar = menu.addAction("Remover docentes")
         acao_limpar.setEnabled(bool(disc.atribuicoes))
         acao_limpar.triggered.connect(lambda: self._limpar_docentes(disc))
+
+        if self.menu_extra:
+            menu.addSeparator()
+            self.menu_extra(menu, disc)
 
         menu.exec(global_pos)
 

@@ -19,6 +19,39 @@
   },
   "disciplinas": [
     {
+      "id": "calculo_i_teste_2027_1",
+      "codigo": "MAT101",
+      "turma": "A",
+      "nome": "Cálculo I (Teste)",
+      "curso": "Matemática",
+      "departamento": "Matemática",
+      "ano": 1,
+      "semestre": 1,
+      "modalidade": "C",
+      "carga_horaria": 60,
+      "creditos": 4.0,
+      "atribuicoes": [
+        {
+          "docente_id": "paula_malheiros",
+          "creditos": 4.0,
+          "carga_horaria": 60
+        }
+      ],
+      "horarios": [
+        {
+          "dia": "terça-feira",
+          "inicio": 8,
+          "fim": 10
+        },
+        {
+          "dia": "quarta-feira",
+          "inicio": 8,
+          "fim": 10
+        }
+      ],
+      "status": "atribuida"
+    },
+    {
       "id": "introducao_as_tecnologias_digitais_na_educacao_ciencias_biologicas_integral_2026_2",
       "codigo": "",
       "turma": "x",

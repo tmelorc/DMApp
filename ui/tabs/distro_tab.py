@@ -126,7 +126,7 @@ class DistroTab(QWidget):
 
         # --- Área Principal ---
         self.schedule_view = ScheduleView(
-            self.service, mostrar_docentes=True, colorir_por_ano=False)
+            self.service, mostrar_docentes=True, colorir_por_ano=False, tipo="distro")
         self.schedule_view.horario_alterado.connect(self._ao_mover_horario)
         self.schedule_view.menu_disciplina_solicitado.connect(
             self._editar_disciplina)

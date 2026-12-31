@@ -24,6 +24,8 @@ from pathlib import Path
 from core.server_sync import baixar_arquivos_padrao
 from core.service import DMService
 from core.recentes import ArquivosRecentes, detectar_tipo
+from ui.dialogs.json_editor_duplo import JsonDuploDialog
+from ui.dialogs.edit_json import JsonEditorDialog
 from ui.tabs.docentes_tab import DocentesTab
 from ui.tabs.distro_tab import DistroTab
 from ui.tabs.grade_tab import GradeTab
@@ -106,6 +108,14 @@ class MainWindow(QMainWindow):
         self.acao_editar_distribuicao.triggered.connect(
             self.editar_distribuicao)
 
+        self.acao_editar_grade = QAction("&Grade", self)
+        self.acao_editar_grade.triggered.connect(
+            self.editar_grade)
+
+        self.acao_editar_json = QAction("&JSON", self)
+        self.acao_editar_json.triggered.connect(
+            self.editar_json)
+
         self.acao_adicionar_disciplina = QAction("Adicionar disciplina", self)
         self.acao_adicionar_disciplina.triggered.connect(
             self._adicionar_disciplina)
@@ -168,7 +178,10 @@ class MainWindow(QMainWindow):
         menu_editar = menu_bar.addMenu("&Editar")
         # menu_editar.addAction(self.acao_editar_disciplinas)
         menu_editar.addAction(self.acao_editar_distribuicao)
+        menu_editar.addAction(self.acao_editar_grade)
         menu_editar.addAction(self.acao_adicionar_disciplina)
+        menu_editar.addSeparator()
+        menu_editar.addAction(self.acao_editar_json)
 
         # menu_bar.addMenu("&Exibir")
         # menu_bar.addMenu("&Docentes")
@@ -237,9 +250,14 @@ class MainWindow(QMainWindow):
 
         toolbar.addSeparator()
 
-        btn_todos = QPushButton("Todos", )
+        btn_todos = QPushButton("🗓️ Todos")
         btn_todos.clicked.connect(self._exibir_em_todos)
         toolbar.addWidget(btn_todos)
+
+        toolbar.addSeparator()
+        self.acao_sincronizar = QAction("🔗 Sincronizar Grade → Distro", self)
+        self.acao_sincronizar.setCheckable(True)
+        toolbar.addAction(self.acao_sincronizar)
 
         cor = self.service.theme.get("interface", "header_fundo", "#3F557A")
         toolbar.setStyleSheet(f"""
@@ -261,6 +279,7 @@ class MainWindow(QMainWindow):
 
         self.tabs.addTab(self.tab_distro, "Distribuição")
         self.tabs.addTab(self.tab_grade, "Grade")
+        self.tab_grade.schedule_view.menu_extra = self._menu_da_grade
         self.setCentralWidget(self.tabs)
 
         # _criar_area_central, depois da aba Grade
@@ -271,27 +290,34 @@ class MainWindow(QMainWindow):
         # self.statusBar.setMinimumHeight(24)
         self.statusBar().setStyleSheet("""
         QStatusBar {min-height: 32px;}
-    QStatusBar, QStatusBar QWidget {
+        QStatusBar, QStatusBar QWidget {
         font-size: 14px; 
-    }
-""")
+        }
+        """)
+
         self.lbl_info = QLabel()
         self.lbl_conflitos = QLabel()
         self.lbl_dirty = QLabel()
         self.lbl_arquivo_status = QLabel()
 
-        self.statusBar().addPermanentWidget(self.lbl_arquivo_status)
-        self.statusBar().addPermanentWidget(self.lbl_dirty, 1)
+        self.statusBar().addWidget(self.lbl_arquivo_status)
+        self.statusBar().addWidget(self.lbl_dirty)
         self.statusBar().addPermanentWidget(self.lbl_conflitos)
         self.statusBar().addPermanentWidget(self.lbl_info)
 
         self.lbl_arquivo_status.setStyleSheet(
-            "padding-left: 8px; padding-right: 8px; font: bold;")
+            "padding-left: 8px; padding-right: 8px; font-weight: bold;")
         self.lbl_dirty.setStyleSheet(
-            "padding-left: 8px; padding-right: 8px; font: bold; color: #E61C1C;")
-        self.lbl_info.setStyleSheet("padding-right: 8px;")
+            "padding-left: 8px; padding-right: 8px; font-weight: bold; color: #E61C1C;")
+        self.lbl_info.setStyleSheet("padding-right: 8px; font-weight: bold;")
 
     def atualizar_tudo(self) -> None:
+        total = self.service.sincronizar_grade_distro(
+            self.acao_sincronizar.isChecked())
+        if total:
+            self.statusBar().showMessage(
+                f"{total} disciplina(s) atualizada(s) na Distro.", 3000)
+
         self.tab_distro.atualizar()
         self.tab_grade.atualizar()
         self.tab_docentes.atualizar()
@@ -316,21 +342,25 @@ class MainWindow(QMainWindow):
 
         if aba_atual is self.tab_grade:
             n_disc = len(self.service.disciplinas_grade)
+            n_disc_sem = len(
+                [d for d in self.service.disciplinas_grade if d.semestre == self.semestre_atual])
         else:
             n_disc = len(self.service.disciplinas_distro)
+            n_disc_sem = len(
+                [d for d in self.service.disciplinas_distro if d.semestre == self.semestre_atual])
 
         n_doc = len(self.service.docentes)
         conflitos = len(
             self.service.detectar_conflitos_docentes(self.semestre_atual))
 
         self.lbl_info.setText(
-            f"[ {n_disc} disciplinas | {n_doc} docentes | {self.semestre_atual}º Semestre ]"
+            f"[ {n_disc_sem} de {n_disc} disciplinas | {n_doc} docentes | {self.semestre_atual}º Semestre ]"
         )
 
         if conflitos > 0:
             self.lbl_conflitos.setText(f"[ {conflitos} conflito(s) ]")
             self.lbl_conflitos.setStyleSheet(
-                "padding-left: 8px; padding-right: 8px; font: bold; color: #E61C1C;")
+                "padding-left: 8px; padding-right: 8px; font-weight: bold; color: #E61C1C;")
         else:
             self.lbl_conflitos.clear()
 
@@ -457,7 +487,7 @@ class MainWindow(QMainWindow):
         QMessageBox.about(
             self,
             "Sobre o DMApp",
-            "DMApp — Gerenciador de Distribuição de Disciplinas e Grade Horária. Author: Thiago de Melo",
+            "DMApp — Gerenciador de Distribuição de Disciplinas e Grade Horária.\nAuthor: Thiago de Melo",
         )
 
     def closeEvent(self, event) -> None:
@@ -521,8 +551,6 @@ class MainWindow(QMainWindow):
             self.combo_semestre.blockSignals(False)
         self._ao_trocar_semestre()
         # self.atualizar_status()
-
-    from PyQt6.QtWidgets import QMessageBox
 
     def _novo_arquivo(self, tipo: str) -> None:
         if tipo not in ("grade", "distro"):
@@ -675,7 +703,8 @@ class MainWindow(QMainWindow):
     def editar_disciplinas(self) -> None:
         dlg = DisciplinasEditorDialog(self.service, self)
         if dlg.exec() == QDialog.DialogCode.Accepted:
-            self.tab_grade.atualizar()
+            self.atualizar_tudo()
+            # self.tab_grade.atualizar()
             # self._atualizar_titulo()
             # self._atualizar_status_arquivo(self.tabs.currentIndex())
             self.atualizar_status()
@@ -690,11 +719,6 @@ class MainWindow(QMainWindow):
             )
             return
 
-        # nome_arq = str(
-        #     Path(self.service.caminho_distro).name
-        #     if getattr(self.service, "caminho_distro", None)
-        #     else "Distro aberta"
-        # )
         nome_arq = self.service.get_nome_arquivo("distro")
 
         dlg = DisciplinasEditorDialog(
@@ -708,6 +732,89 @@ class MainWindow(QMainWindow):
         if dlg.alterado:
             self.tab_distro.atualizar()
             self.atualizar_status()  # ou self.atualizar_tudo()
+
+    def editar_grade(self) -> None:
+        disciplinas = self.service.disciplinas_grade
+        if not disciplinas:
+            QMessageBox.information(
+                self,
+                "Sem disciplinas",
+                "Nenhum arquivo JSON de grade está aberto no momento.",
+            )
+            return
+
+        nome_arq = self.service.get_nome_arquivo("grade")
+
+        dlg = DisciplinasEditorDialog(
+            self.service,
+            # self.service.disciplinas_distro,
+            # parent=self,
+            origem="grade",
+            titulo=f"Editar Grade — {nome_arq}",
+        )
+        dlg.exec()
+        if dlg.alterado:
+            self.tab_grade.atualizar()
+            self.atualizar_status()
+
+    def editar_json(self) -> None:
+        if self.tabs.currentWidget() is self.tab_docentes:
+            self._editar_json_docentes()
+            return
+        aba = self.tabs.currentWidget()
+        tipo = ("grade" if aba is self.tab_grade
+                else "distro" if aba is self.tab_distro else "docentes")
+        caminho = getattr(self.service.repo, f"{tipo}_path")
+
+        if caminho is None:
+            QMessageBox.information(
+                self, "Editar JSON", "Salve o arquivo antes de editá-lo.")
+            return
+
+        if getattr(self.service, f"dirty_{tipo}"):
+            QMessageBox.information(
+                self, "Editar JSON",
+                "Há alterações não salvas. Salve ou recarregue antes de editar.")
+            return
+
+        try:
+            dlg = JsonDuploDialog(
+                self.service.repo.distro_path, self.service.repo.grade_path)
+            if not dlg.exec():
+                return
+            carregar = {
+                "grade": self.service.carregar_grade,
+                "distro": self.service.carregar_distro,
+                "docentes": self.service.carregar_docentes,
+            }[tipo]
+            carregar(caminho)
+        except Exception as exc:
+            QMessageBox.critical(self, "Editar JSON", str(exc))
+            return
+
+        self.atualizar_tudo()
+        self.statusBar().showMessage(
+            f"{Path(caminho).name} recarregado.", 3000)
+
+    def _editar_json_docentes(self) -> None:
+        if self.service.dirty_docentes:
+            QMessageBox.information(
+                self, "Editar JSON",
+                "Salve ou recarregue os docentes antes de editar.")
+            return
+
+        caminho = self.service.repo.docentes_path
+        try:
+            dlg = JsonEditorDialog(caminho, self)
+            if not dlg.exec():
+                return
+            self.service.carregar_docentes(caminho)
+        except Exception as exc:
+            QMessageBox.critical(self, "Editar JSON", str(exc))
+            return
+
+        self.atualizar_tudo()
+        self.statusBar().showMessage("Docentes recarregados.", 3000)
 
     def baixar_do_servidor(self) -> None:
         if self.service.dirty:
@@ -804,11 +911,31 @@ class MainWindow(QMainWindow):
         self.menu_recentes.clear()
         caminhos = self.recentes.listar()
 
+        grupos = {"distro": [], "grade": [], "docentes": [], "outros": []}
+
         for caminho in caminhos:
-            # "&&" mostra um "&" literal, em vez de criar um atalho
-            acao = self.menu_recentes.addAction(caminho.replace("&", "&&"))
-            acao.triggered.connect(
-                lambda _, c=caminho: self._abrir_recente(c))
+            try:
+                tipo = detectar_tipo(caminho)
+            except (OSError, ValueError):
+                tipo = "outros"
+            grupos[tipo].append(caminho)
+
+        primeiro = True
+
+        for itens in grupos.values():
+            if not itens:
+                continue
+
+            if not primeiro:
+                self.menu_recentes.addSeparator()
+
+            primeiro = False
+
+            for caminho in itens:
+
+                acao = self.menu_recentes.addAction(caminho.replace("&", "&&"))
+                acao.triggered.connect(
+                    lambda _, c=caminho: self._abrir_recente(c))
 
         if not caminhos:
             self.menu_recentes.addAction("(vazio)").setEnabled(False)
@@ -861,3 +988,22 @@ class MainWindow(QMainWindow):
             cb.setChecked(True)
         for cb in self.checks_dia.values():
             cb.setChecked(True)
+
+    def _menu_da_grade(self, menu, disc) -> None:
+        acao = menu.addAction("Inserir na Distro")
+        acao.setEnabled(
+            self.acao_sincronizar.isChecked()
+            and not self.service.esta_na_distro(disc.id))
+        # adiado: o redesenho não pode destruir o bloco com o menu ainda aberto
+        acao.triggered.connect(
+            lambda _: QTimer.singleShot(0, lambda: self._inserir_na_distro(disc)))
+
+    def _inserir_na_distro(self, disc) -> None:
+        try:
+            self.service.inserir_na_distro(disc)
+        except ValueError as exc:
+            QMessageBox.warning(self, "Inserir na Distro", str(exc))
+            return
+
+        self.atualizar_tudo()
+        self.statusBar().showMessage(f"{disc.nome} inserida na Distro.", 3000)

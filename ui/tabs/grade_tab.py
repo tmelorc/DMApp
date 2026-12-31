@@ -1,3 +1,5 @@
+# bug: ao editar uma disc pelo editor, não atualiza o dirty para informar o não salvo
+# todo: desabilitirar o menu de contexto de adicionar docentes pela grade
 from typing import Dict, List
 
 from PyQt6.QtCore import Qt, pyqtSignal
@@ -127,7 +129,7 @@ class GradeTab(QWidget):
 
         # --- Área Principal ---
         self.schedule_view = ScheduleView(
-            self.service, mostrar_docentes=False, colorir_por_ano=True)
+            self.service, mostrar_docentes=False, colorir_por_ano=True, tipo="grade")
         self.schedule_view.horario_alterado.connect(self._ao_mover_horario)
         self.schedule_view.menu_disciplina_solicitado.connect(
             self._editar_disciplina)
@@ -143,6 +145,7 @@ class GradeTab(QWidget):
         layout.addWidget(splitter)
 
     def _reconstruir_deptos(self) -> None:
+        old_deptos = list(self.checks_depto.items())
         marcados = {d for d, cb in self.checks_depto.items() if cb.isChecked()}
         primeira_vez = len(self.checks_depto) == 0
 
@@ -156,7 +159,8 @@ class GradeTab(QWidget):
             {d.departamento for d in self.service.disciplinas_grade if d.departamento != ""})
         for depto in deptos:
             cb = QCheckBox(depto)
-            cb.setChecked(True if primeira_vez else depto in marcados)
+            cb.setChecked(True if primeira_vez else (
+                depto in marcados or depto not in old_deptos))
             cb.stateChanged.connect(self.aplicar_filtros)
             self.checks_depto[depto] = cb
             self.depto_layout.addWidget(cb)
@@ -182,6 +186,8 @@ class GradeTab(QWidget):
         for d in self.service.disciplinas_grade:
             if d.semestre != self.semestre_atual:
                 continue
+
+            # somente disciplinas do curso da Matemática
             if normalizar_texto(getattr(d, "curso", "")) != "matematica":
                 continue
             if (

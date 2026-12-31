@@ -39,8 +39,8 @@ CORES_PADRAO = {
     "areas_docentes": {
         "M": "#0F4C81",
         "EM": "#F45B13",
-        "padrao": "#555555",
         "S": "#44B947",
+        "padrao": "#555555",
     },
     "anos": {
         "1": "#6EE7B7",  # Verde

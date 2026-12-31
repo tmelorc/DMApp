@@ -17,6 +17,7 @@ from core.models import Disciplina, Horario
 class CourseBlockItem(QGraphicsRectItem):
     def __init__(
         self,
+        tipo: str,
         disciplina: Disciplina,
         curso: str,
         horario_idx: int,
@@ -41,6 +42,7 @@ class CourseBlockItem(QGraphicsRectItem):
         self.disciplina = disciplina
         self.curso = curso
         self.ano = self.disciplina.ano
+        self.tipo = tipo
         self.horario_idx = horario_idx
         self.horario = disciplina.horarios[horario_idx]
         self.duracao = max(1, self.horario.fim - self.horario.inicio)
@@ -114,28 +116,28 @@ class CourseBlockItem(QGraphicsRectItem):
         texto_rect = r.adjusted(5, 3, -5, -3)
         painter.setPen(QColor("#111111"))
 
-        fonte_titulo = QFont()
-        fonte_titulo.setPointSize(8)
-        fonte_titulo.setBold(True)
-        painter.setFont(fonte_titulo)
+        # Informação textual: texto, cor, negrito, italico, tamanho
+        modalidade = ""
+        if self.tipo == "grade":
+            modalidade = f" ({self.disciplina.modalidade})"
 
-        linhas = [self.disciplina.nome]
-        linhas.append(self.curso)
+        linhas = [(self.disciplina.nome, "#000000", True, False, 10)]
+
+        if self.tipo == "distro":
+            linhas.append((self.curso, "#000000", False, True, 10))
         linhas.append(
-            f"{self.disciplina.ano}º ano • {self.disciplina.carga_horaria}h\n"
+            (f"{self.disciplina.ano}º ano{modalidade} • {self.disciplina.carga_horaria}h",
+             "#000000", False, False, 9)
         )
-        # linhas.append(f"{self.disciplina.departamento}")
-        if self.mostrar_docentes:
+        if self.tipo == "grade":
+            linhas.append((f"\n{self.disciplina.departamento}",
+                          "#000000", False, True, 10))
+        if self.mostrar_docentes or self.tipo == "distro":
             doc_str = ", ".join(
-                self.nomes_docentes) if self.nomes_docentes else "Sem docente"
-            linhas.append(doc_str)
+                self.nomes_docentes) if self.nomes_docentes else "(sem docente)"
+            linhas.append((doc_str, "#111111", True, False, 10))
 
-        texto = "\n".join(linhas)
-        painter.drawText(
-            texto_rect,
-            Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop | Qt.TextFlag.TextWordWrap,
-            texto,
-        )
+        self._texto_linhas_coloridas(painter, r.adjusted(5, 3, -5, -3), linhas)
 
     def mousePressEvent(self, event: QGraphicsSceneMouseEvent) -> None:
         if event.button() == Qt.MouseButton.LeftButton:
@@ -173,3 +175,28 @@ class CourseBlockItem(QGraphicsRectItem):
     def contextMenuEvent(self, event) -> None:
         if self.on_context_menu:
             self.on_context_menu(self.disciplina, event.screenPos())
+
+    def _texto_linhas_coloridas(self, painter: QPainter, area: QRectF, linhas) -> None:
+        painter.save()
+        painter.setClipRect(area)  # o texto não sai do bloco
+
+        flags = (Qt.AlignmentFlag.AlignLeft |
+                 Qt.AlignmentFlag.AlignTop |
+                 Qt.TextFlag.TextWordWrap)
+        restante = QRectF(area)
+
+        for texto, cor, negrito, italico, tamanho in linhas:
+            fonte = QFont()
+            fonte.setPointSize(tamanho)
+            fonte.setBold(negrito)
+            fonte.setItalic(italico)
+            painter.setFont(fonte)
+            painter.setPen(QColor(cor))
+
+            # drawText devolve o retângulo que o texto ocupou
+            usado = painter.drawText(restante, flags, texto)
+            restante.setTop(usado.bottom() + 1)
+            if restante.height() <= 0:
+                break
+
+        painter.restore()

@@ -5,10 +5,16 @@ import warnings
 
 from typing import Dict, List, Set, Optional
 from pathlib import Path
+from copy import deepcopy
 
 from core.models import Atribuicao, Disciplina, Docente, Horario, Documento
 from core.repository import DataRepository
 from core.theme import ThemeManager
+
+CAMPOS_SINCRONIZADOS = (
+    "codigo", "turma", "nome", "curso", "departamento", "ano", "semestre",
+    "modalidade", "carga_horaria", "creditos", "horarios",
+)
 
 
 def normalizar_texto(texto: str) -> str:
@@ -45,6 +51,7 @@ class DMService:
         )
         self.repo.grade_path = alvo
         self.dirty_grade = False
+        self.fotografar_grade()
 
     def carregar_distro(self, path: str | Path) -> None:
         """Carrega uma nova distro, recalcula as cargas horárias e atualiza o caminho ativo somente se for válida."""
@@ -85,6 +92,7 @@ class DMService:
         self.dirty_distro = False
         self.dirty_grade = False
         self.dirty_docentes = False
+        self.fotografar_grade()
 
     def salvar_grade(self) -> None:
         """Salva as disciplinas da grade no caminho configurado no repositório.
@@ -188,6 +196,8 @@ class DMService:
             self.dirty_grade = False
         else:
             raise ValueError(f"Tipo inválido: {tipo!r}")
+
+        self.fotografar_grade()
 
     def adicionar_docente(self, dados: dict) -> Docente:
         self._validar_email(dados["email"])
@@ -518,3 +528,46 @@ class DMService:
             raise
         self.recalcular_cargas()
         self.dirty_docentes = False
+
+    def fotografar_grade(self) -> None:
+        self._foto_grade = {
+            d.id: {c: deepcopy(getattr(d, c)) for c in CAMPOS_SINCRONIZADOS}
+            for d in self.disciplinas_grade
+        }
+
+    def sincronizar_grade_distro(self, ativo: bool) -> int:
+        """Leva para a Distro o que mudou na Grade. Devolve quantas mudaram."""
+        anterior = getattr(self, "_foto_grade", {})
+        self.fotografar_grade()
+        if not ativo:
+            return 0
+
+        distro = {d.id: d for d in self.disciplinas_distro}
+        total = 0
+        for disc_id, atual in self._foto_grade.items():
+            antes = anterior.get(disc_id)
+            destino = distro.get(disc_id)
+            if antes is None or destino is None or antes == atual:
+                continue
+            for campo, valor in atual.items():
+                if valor != antes[campo]:
+                    setattr(destino, campo, deepcopy(valor))
+            total += 1
+
+        if total:
+            self.dirty_distro = True
+        return total
+
+    def esta_na_distro(self, disc_id: str) -> bool:
+        return any(d.id == disc_id for d in self.disciplinas_distro)
+
+    def inserir_na_distro(self, disc: Disciplina) -> None:
+        if self.esta_na_distro(disc.id):
+            raise ValueError("A disciplina já está na Distro.")
+
+        copia = deepcopy(disc)  # objeto independente do da Grade
+        copia.atribuicoes = []
+        copia.status = "pendente"
+
+        self.disciplinas_distro.append(copia)
+        self.dirty_distro = True
